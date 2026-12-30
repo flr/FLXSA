@@ -31,9 +31,6 @@ extern "C" SEXP runFLXSA(SEXP Stock, SEXP CPUE, SEXP Control, SEXP diags)
    if (XSA.Error != FiFiErrNull)
       return ReturnError(err3);
 
-   InputRange(PROTECT(Rf_duplicate(GET_SLOT(Stock, Rf_install("range")))), &MinAge, &MaxAge, &Plusgroup, &MinYear, &MaxYear);
-   UNPROTECT(1);      
-    
    //Run XSA
    //if N & F supplied then do not iterate
   // XSA.InputNF(Stock);

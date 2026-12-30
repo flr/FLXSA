@@ -319,3 +319,10 @@ SEXP CreateArray(double ***pD, int MinAge, int MaxAge, int MinYear, int MaxYear)
     
     return v;
     }
+
+int NElemList(SEXP x)
+{
+   if (TYPEOF(x) != VECSXP)
+      return 0;
+   return Rf_length(x);
+}
