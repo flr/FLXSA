@@ -19,6 +19,5 @@ SEXP CreateFLQuant(double ***, int, int, int, int);
 
 bool GetFLQuantDims(SEXP, int (*)[5], int (*)[5]);
 
-SEXP ReturnError(char *);
 
 #endif /* _INC_fl__r  */

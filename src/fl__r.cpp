@@ -1,17 +1,5 @@
 #include "fl__r.h" 
 
-SEXP ReturnError(char *ErrStr) 
-    {
-    SEXP Err;
-    
-    PROTECT(Err = Rf_allocVector(STRSXP, 1));
-    SET_STRING_ELT(Err, 0, Rf_mkChar(ErrStr));
-    
-    UNPROTECT(1);
-
-    return Err;
-    }
-
 bool InputRange(SEXP _range, int *pMinAge, int *pMaxAge, int *pPlusgroup, int *pMinYear, int *pMaxYear)
     {
     int n;

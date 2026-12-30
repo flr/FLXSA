@@ -22,3 +22,19 @@ test_that("an incomplete stock range is an error in C++", {
       PACKAGE="FLXSA"),
     "stock range")
 })
+
+test_that("empty indices raise an R error", {
+  expect_error(
+    .Call("runFLXSA", ple4, list(), FLXSA.control(), TRUE, PACKAGE="FLXSA"),
+    "could not read the indices")
+})
+
+test_that("m that does not cover catch.n raises an R error", {
+  bad <- ple4
+  # set the slot directly: m<- would reject this in R
+  bad@m <- bad@m[, 1:10]
+  expect_error(
+    .Call("runFLXSA", bad, ple4.indices, FLXSA.control(), TRUE,
+      PACKAGE="FLXSA"),
+    "could not read m")
+})
