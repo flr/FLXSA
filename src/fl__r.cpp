@@ -25,21 +25,18 @@ bool InputRange(SEXP _range, int *pMinAge, int *pMaxAge, int *pPlusgroup, int *p
     n = Rf_length(_range);
 
     x = NUMERIC_POINTER(_range); 
-    
-    switch (n)
-      {
-      case 5:
-         *pMaxYear   = (int)x[4];
-      case 4:
-         *pMinYear   = (int)x[3];
-      case 3:
-         *pPlusgroup = (int)x[2];
-      case 2:
-         *pMaxAge    = (int)x[1];
-      case 1:
-         *pMinAge    = (int)x[0];
-      }
 
+    if (n < 5) {
+      UNPROTECT(1);
+      return false;
+    }
+
+    *pMinAge    = (int)x[0];
+    *pMaxAge    = (int)x[1];
+    *pPlusgroup = (int)x[2];
+    *pMinYear   = (int)x[3];
+    *pMaxYear   = (int)x[4];
+    
     UNPROTECT(1);
 
     return true;

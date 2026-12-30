@@ -116,9 +116,9 @@ setValidity("FLXSA", function(object) {
 #' consider in the model
 #' @param control An \code{FLXSA.control} object giving parameters of the model
 #' (see \code{\link{FLXSA.control}})
-#' @param desc A short description of this analysis
 #' @param diag.flag If TRUE returns all diagnostics, if FALSEonly returns
 #' stock.n, harvest and control
+#' @param ... Arguments passed on to methods.
 #' @return
 #' 
 #' An \code{FLXSA} object is returned, whith slots: \item{n }{An FLQuant with
@@ -157,6 +157,7 @@ setValidity("FLXSA", function(object) {
 setGeneric("FLXSA", function(stock, indices, ...)
 	standardGeneric("FLXSA"))
 
+#' @rdname FLXSA
 setMethod("FLXSA", signature(stock="FLStock", indices="FLIndex"),
   function(stock, indices, control=FLXSA.control(), diag.flag=TRUE) {
     FLXSA(stock=stock, indices=FLIndices(indices), control=control,
@@ -164,6 +165,7 @@ setMethod("FLXSA", signature(stock="FLStock", indices="FLIndex"),
   }
 )
 
+#' @rdname FLXSA
 setMethod("FLXSA", signature(stock="FLStock", indices="FLIndices"),
   function(stock, indices, control=FLXSA.control(), diag.flag=TRUE) {
 
@@ -511,6 +513,18 @@ setMethod("FLXSA", signature(stock="FLStock", indices="FLIndices"),
 # }}}
 
 # assess {{{
+
+#' Run an XSA from a control object
+#'
+#' Calls [FLXSA()] with the given control, stock and indices.
+#'
+#' @name assess-FLXSA
+#' @rdname assess-FLXSA
+#' @param control An FLXSA.control object.
+#' @param stock An FLStock object.
+#' @param indices An FLIndex or FLIndices object.
+#' @param ... Not used.
+#' @return An FLXSA object.
 setMethod("assess", signature(control="FLXSA.control"),
    function(control, stock, indices, ...){
 
@@ -567,6 +581,9 @@ setGeneric("diagnostics", function(object, ...){
 #' @docType methods
 #' @section Generic Function: \describe{ \item{call}{diagnostics(object, ...}
 #' \item{object}{An object with the results of a VPA method.} }
+#' @param object An FLXSA object.
+#' @param sections Logical vector of length 8 selecting the sections to print.
+#' @param ... Not used.
 #' @keywords methods
 
 setMethod("diagnostics", signature(object="FLXSA"), 

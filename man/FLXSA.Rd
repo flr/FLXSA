@@ -2,9 +2,15 @@
 % Please edit documentation in R/flxsa.R
 \name{FLXSA}
 \alias{FLXSA}
+\alias{FLXSA,FLStock,FLIndex-method}
+\alias{FLXSA,FLStock,FLIndices-method}
 \title{Create a new FLXSA object -run an XSA analysis-}
 \usage{
 FLXSA(stock, indices, ...)
+
+\S4method{FLXSA}{FLStock,FLIndex}(stock, indices, control = FLXSA.control(), diag.flag = TRUE)
+
+\S4method{FLXSA}{FLStock,FLIndices}(stock, indices, control = FLXSA.control(), diag.flag = TRUE)
 }
 \arguments{
 \item{stock}{An FLStock object to be used for the analysis}
@@ -12,10 +18,10 @@ FLXSA(stock, indices, ...)
 \item{indices}{An FLIndices object holding the indices of abundance to
 consider in the model}
 
+\item{...}{Arguments passed on to methods.}
+
 \item{control}{An \code{FLXSA.control} object giving parameters of the model
 (see \code{\link{FLXSA.control}})}
-
-\item{desc}{A short description of this analysis}
 
 \item{diag.flag}{If TRUE returns all diagnostics, if FALSEonly returns
 stock.n, harvest and control}

@@ -9,6 +9,13 @@
 \usage{
 \S4method{diagnostics}{FLXSA}(object, sections = rep(T, 8), ...)
 }
+\arguments{
+\item{object}{An FLXSA object.}
+
+\item{sections}{Logical vector of length 8 selecting the sections to print.}
+
+\item{...}{Not used.}
+}
 \description{
 Provides the diagnostics table used in ICES WG to analyse the results of the
 XSA run.

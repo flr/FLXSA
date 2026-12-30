@@ -1,27 +1,24 @@
-#' rand
-#' 
-#' Uses the internal standard errors to conduct a Monte Carlo simulation of the
-#' terminal N-at-age in the last year
-#' 
-#' 
+#' Monte Carlo simulation of terminal numbers at age
+#'
+#' Uses the internal standard errors of an XSA fit to simulate numbers at age
+#' in the last year.
+#'
 #' @name rand
-#' @docType methods
-#' @param n number of iters to generate
-#' @param mean an \code{FLXSA} object
-#' @return sd an \code{FLStock} object
+#' @rdname rand
+#' @param n Number of iterations to generate.
+#' @param mean An FLStock object.
+#' @param sd The FLXSA fit of that stock.
+#' @return An FLStock with `n` iterations of `stock.n` and `harvest`.
 #' @examples
-#' 
 #' \dontrun{
 #' data(ple4)
 #' data(ple4.indices)
-#' xsa =FLXSA(ple4,ple4.indices)
-#' ple4=rand(100,ple4,xsa)}
-#' 
-NULL
-
-
+#' xsa <- FLXSA(ple4, ple4.indices)
+#' sim <- rand(100, ple4, xsa)
+#' }
 setGeneric('rand', function(n, mean, sd) standardGeneric('rand'))
 
+#' @rdname rand
 setMethod("rand", signature(n='numeric', mean="FLStock", sd="FLXSA"),
     function(n,mean,sd){
       

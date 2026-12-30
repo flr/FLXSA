@@ -1,7 +1,7 @@
 
 # FLXSA
-- Version: 2.6.6.9001
-- Date: 02-12-2024
+- Version: 2.6.7
+- Date: 29-12-2026
 - Author: Laurence T. Kell <laurie AT kell.es>
 - Maintainer: FLR Team <flrteam AT flr-project.org>
 - Repository: <https://github.com/flr/FLXSA/>

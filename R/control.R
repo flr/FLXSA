@@ -27,7 +27,7 @@
 #' object. This is useful for getting the same initial sloteters for
 #' successive analyses. Specifying one or more of the other arguments
 #' supersedes default values, or values obtained from this FLXSA object
-#' @slot tol The covergence tolerance, i.e. difference between two successive
+#' @slot tol The convergence tolerance, i.e. difference between two successive
 #' iterations must be lower, to declare convergence of the model.
 #' @slot maxit The maximum number of iterations allowed
 #' @slot min.nse The minimum value of SE permitted in estimate of N hat
@@ -157,6 +157,24 @@ setValidity("FLXSA.control", function(object) {
 #' @rdname FLXSA.control
 #' @aliases FLXSA.control
 
+#' @param x Optional FLXSA or FLXSA.control object to take settings from.
+#'   Arguments given explicitly override them.
+#' @param tol Convergence tolerance between successive iterations.
+#' @param maxit Maximum number of iterations.
+#' @param min.nse Minimum standard error for the N estimate of each fleet.
+#' @param fse Standard error of the mean F used in F shrinkage.
+#' @param rage Oldest age with catchability dependent on year class strength.
+#' @param qage Age above which catchability is held constant.
+#' @param shk.n Logical, shrink to mean N?
+#' @param shk.f Logical, shrink to mean F?
+#' @param shk.yrs Number of years used in F shrinkage.
+#' @param shk.ages Number of ages used in F shrinkage.
+#' @param window Time window used by the model, in years.
+#' @param tsrange Number of years used in time series weighting.
+#' @param tspower Power of the time series taper.
+#' @param vpa Logical, use VPA (`TRUE`) or cohort analysis (`FALSE`)?
+#' @return An object of class FLXSA.control.
+
 FLXSA.control <- function(x=NULL, tol=10e-10, maxit=30, min.nse=0.3,  
   fse=0.5, rage=0, qage=10, shk.n=TRUE, shk.f=TRUE, shk.yrs=5, shk.ages=5,
   window=100, tsrange=20, tspower=3, vpa=FALSE) {
@@ -222,9 +240,11 @@ FLXSA.control <- function(x=NULL, tol=10e-10, maxit=30, min.nse=0.3,
 
 # is.FLXSA.control {{{
 # Test if an object is of FLXSA.control class
+#' @rdname is.FLXSA
 is.FLXSA.control <- function(x)
 	return(inherits(x, "FLXSA.control"))
 
+#' @rdname FLXSA.control
 ## show (a replacement for print of S3 classes)
 setMethod("show", signature(object="FLXSA.control"),
 	function(object){

@@ -4,6 +4,7 @@
 \name{FLXSA.control}
 \alias{FLXSA.control}
 \alias{FLXSA.control-class}
+\alias{show,FLXSA.control-method}
 \title{A class for FLXSA control options}
 \usage{
 FLXSA.control(
@@ -23,6 +24,43 @@ FLXSA.control(
   tspower = 3,
   vpa = FALSE
 )
+
+\S4method{show}{FLXSA.control}(object)
+}
+\arguments{
+\item{x}{Optional FLXSA or FLXSA.control object to take settings from.
+Arguments given explicitly override them.}
+
+\item{tol}{Convergence tolerance between successive iterations.}
+
+\item{maxit}{Maximum number of iterations.}
+
+\item{min.nse}{Minimum standard error for the N estimate of each fleet.}
+
+\item{fse}{Standard error of the mean F used in F shrinkage.}
+
+\item{rage}{Oldest age with catchability dependent on year class strength.}
+
+\item{qage}{Age above which catchability is held constant.}
+
+\item{shk.n}{Logical, shrink to mean N?}
+
+\item{shk.f}{Logical, shrink to mean F?}
+
+\item{shk.yrs}{Number of years used in F shrinkage.}
+
+\item{shk.ages}{Number of ages used in F shrinkage.}
+
+\item{window}{Time window used by the model, in years.}
+
+\item{tsrange}{Number of years used in time series weighting.}
+
+\item{tspower}{Power of the time series taper.}
+
+\item{vpa}{Logical, use VPA (`TRUE`) or cohort analysis (`FALSE`)?}
+}
+\value{
+An object of class FLXSA.control.
 }
 \description{
 Runs of the FLXSA method require a number of parameter to be set. Most of them
