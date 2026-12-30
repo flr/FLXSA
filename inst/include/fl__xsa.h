@@ -131,7 +131,6 @@ public:
 
    inline bool  UseManualNSEWts(void) { return (Control.NSEWts==1); };
 
-   void     Project(double,double,bool,double,double,double,short,short,short,LP2DOUBLE,LP2DOUBLE,LP2DOUBLE,LPDOUBLE,LPDOUBLE,LPDOUBLE,LPDOUBLE,LPDOUBLE,LPDOUBLE,bool RCT3Flag=false);
    bool     CheckRange(short, short, short, short);
 
    ~ExtendedSurvivorsAnalysis();
