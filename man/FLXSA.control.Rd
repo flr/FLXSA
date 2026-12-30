@@ -79,7 +79,7 @@ object. This is useful for getting the same initial sloteters for
 successive analyses. Specifying one or more of the other arguments
 supersedes default values, or values obtained from this FLXSA object}
 
-\item{\code{tol}}{The covergence tolerance, i.e. difference between two successive
+\item{\code{tol}}{The convergence tolerance, i.e. difference between two successive
 iterations must be lower, to declare convergence of the model.}
 
 \item{\code{maxit}}{The maximum number of iterations allowed}
