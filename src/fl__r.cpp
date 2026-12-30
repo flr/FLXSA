@@ -30,6 +30,13 @@ bool InputRange(SEXP _range, int *pMinAge, int *pMaxAge, int *pPlusgroup, int *p
       UNPROTECT(1);
       return false;
     }
+    
+    for (int i = 0; i < 5; i++) {
+      if (!R_FINITE(x[i])) {
+      UNPROTECT(1);
+      return false;
+      }
+    }
 
     *pMinAge    = (int)x[0];
     *pMaxAge    = (int)x[1];

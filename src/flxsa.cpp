@@ -2,7 +2,12 @@
 
 extern "C" SEXP runFLXSA(SEXP Stock, SEXP CPUE, SEXP Control, SEXP diags) 
    {
-   int MinAge, MaxAge, Plusgroup, MinYear, MaxYear;
+   int MinAge = 0, MaxAge = 0, Plusgroup = 0, MinYear = 0, MaxYear = 0;
+
+  // Validate before any C++ object exists: Rf_error() skips destructors
+  if (!InputRange(GET_SLOT(Stock, Rf_install("range")),
+    &MinAge, &MaxAge, &Plusgroup, &MinYear, &MaxYear))
+   Rf_error("FLXSA: stock range needs finite min, max, plusgroup, minyear and maxyear");
 
    char *err1 = const_cast<char*>("Error in FLXSA.control");
    char *err2 = const_cast<char*>("Error in FLIndices");
