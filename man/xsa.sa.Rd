@@ -14,6 +14,8 @@ xsa.sa(stk, idx, args, tracking, ...)
 \item{args}{Arguments for call to mp(), list.}
 
 \item{tracking}{Tracking FLQuant.}
+
+\item{...}{Additional arguments for call to FLXSA.}
 }
 \value{
 A list containing the updated FLStock, and the tracking FLQuant.

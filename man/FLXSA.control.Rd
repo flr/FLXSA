@@ -28,7 +28,7 @@ FLXSA.control(
 \S4method{show}{FLXSA.control}(object)
 }
 \arguments{
-\item{x}{Optional FLXSA or FLXSA.control object to take settings from.
+\item{x, object}{Optional FLXSA or FLXSA.control object to take settings from.
 Arguments given explicitly override them.}
 
 \item{tol}{Convergence tolerance between successive iterations.}
@@ -73,12 +73,6 @@ Suspendisse eu sapien vitae arcu lobortis ultrices vitae ac velit. Curabitur id
 \section{Slots}{
 
 \describe{
-\item{\code{x}}{An object of class FLXSA. If provided, the 'FLXSA.control' is
-initialized with the corresponding values of an XSA analysis stored in the
-object. This is useful for getting the same initial sloteters for
-successive analyses. Specifying one or more of the other arguments
-supersedes default values, or values obtained from this FLXSA object}
-
 \item{\code{tol}}{The convergence tolerance, i.e. difference between two successive
 iterations must be lower, to declare convergence of the model.}
 

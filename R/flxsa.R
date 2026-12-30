@@ -518,13 +518,13 @@ setMethod("FLXSA", signature(stock="FLStock", indices="FLIndices"),
 #'
 #' Calls [FLXSA()] with the given control, stock and indices.
 #'
-#' @name assess-FLXSA
 #' @rdname assess-FLXSA
 #' @param control An FLXSA.control object.
 #' @param stock An FLStock object.
 #' @param indices An FLIndex or FLIndices object.
 #' @param ... Not used.
 #' @return An FLXSA object.
+
 setMethod("assess", signature(control="FLXSA.control"),
    function(control, stock, indices, ...){
 

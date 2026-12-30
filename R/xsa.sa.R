@@ -19,6 +19,7 @@
 #' @param idx An FLIndices.
 #' @param args Arguments for call to mp(), list.
 #' @param tracking Tracking FLQuant.
+#' @param ... Additional arguments for call to FLXSA.
 #'
 #' @return A list containing the updated FLStock, and the tracking FLQuant.
 #' @examples

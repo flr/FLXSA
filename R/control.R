@@ -22,11 +22,6 @@
 #' @docType class
 #' @aliases FLXSA.control-class
 #'
-#' @slot x An object of class FLXSA. If provided, the 'FLXSA.control' is
-#' initialized with the corresponding values of an XSA analysis stored in the
-#' object. This is useful for getting the same initial sloteters for
-#' successive analyses. Specifying one or more of the other arguments
-#' supersedes default values, or values obtained from this FLXSA object
 #' @slot tol The convergence tolerance, i.e. difference between two successive
 #' iterations must be lower, to declare convergence of the model.
 #' @slot maxit The maximum number of iterations allowed
@@ -157,7 +152,7 @@ setValidity("FLXSA.control", function(object) {
 #' @rdname FLXSA.control
 #' @aliases FLXSA.control
 
-#' @param x Optional FLXSA or FLXSA.control object to take settings from.
+#' @param x,object Optional FLXSA or FLXSA.control object to take settings from.
 #'   Arguments given explicitly override them.
 #' @param tol Convergence tolerance between successive iterations.
 #' @param maxit Maximum number of iterations.
